@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Beats Of Souls | Master Bangla Music</title>
+        <meta
+            name="description"
+            content="Premium online learning platform for Bangla Music. Master Rabindra Sangeet, Nazrul Geeti, Classical, and Folk music with expert Maestros."
+        />
+        <meta
+            name="keywords"
+            content="bangla music, rabindra sangeet, nazrul geeti, classical music, bangla band, online learning, vocal training, tabla, guitar"
+        />
+
+        <meta name="author" content="Beats Of Souls Team" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+        <meta property="og:title" content="Beats Of Souls" />
+        <meta
+            property="og:description"
+            content="Premium online learning platform for Bangla Music."
+        />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+
+    <body>
+        <header class="header">
+            <div class="header-area">
+                <a href="#home" class="logo" aria-label="Beats Of Souls home page">
+                    <i class="fa-solid fa-compact-disc"></i> Beats Of Souls
+                </a>
+
+                <input
+                    type="checkbox"
+                    id="nav-toggle"
+                    class="nav-checkbox"
+                    hidden
+                />
+                <label
+                    for="nav-toggle"
+                    class="nav-toggle-btn"
+                    aria-label="Toggle navigation menu"
+                >
+                    <i class="fa-solid fa-bars menu-open"></i>
+                    <i class="fa-solid fa-xmark menu-close"></i>
+                </label>
+
+                <div class="nav-wrapper">
+                    <nav class="nav-menu" aria-label="Main navigation">
+                        <ul>
+                            <li><a class="active" href="#home">Discover</a></li>
+                            <li><a href="#about">Our Heritage</a></li>
+                            <li><a href="maestros.html">Maestros</a></li>
+                            <li><a href="#courses">Programs</a></li>
+                        </ul>
+                    </nav>
+                    <div class="auth-buttons" id="auth-buttons">
+                        <button class="btn-signin" id="btn-login-modal" type="button">Log In</button>
+                        <button class="btn-login" id="btn-signup-modal" type="button">Join Academy</button>
+                    </div>
+                    
+                    <div class="user-profile" id="user-profile" style="display: none;">
+                        <button class="profile-btn" id="profile-toggle" aria-expanded="false">
+                            <div class="avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+                            <span class="user-name" id="display-user-name">Student</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown">
+                            <div class="dropdown-header">
+                                <strong id="dropdown-name">Student</strong>
+                                <span id="dropdown-email">student@example.com</span>
+                            </div>
+                            <ul class="dropdown-menu">
+                                <li><a href="dashboard.html#profile"><i class="fa-solid fa-user"></i> My Profile</a></li>
+                                <li><a href="dashboard.html#courses"><i class="fa-solid fa-book"></i> My Courses</a></li>
+                                <li><a href="dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                                <li class="logout-item"><button type="button" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content maestros-page">
+            <section class="maestros-header" style="background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.95)), url('images/hero-main.jpg') center/cover; padding: 6rem var(--page-pad); text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <div style="max-width: 800px; margin: 0 auto;" class="animate-slide-up animate-active">
+                    <p class="eyebrow">Our Faculty</p>
+                    <h1 style="margin-bottom: 1.5rem; font-size: clamp(2.5rem, 5vw, 4rem);">The Maestros</h1>
+                    <p style="font-size: 1.1rem; color: var(--text-muted);">Learn directly from the legends who have shaped the landscape of Bengali music across classical, folk, and contemporary rock genres.</p>
+                </div>
+            </section>
+
+            <section style="max-width: var(--page-width); margin: 0 auto; padding: 4rem var(--page-pad);">
+                <!-- Filter Buttons -->
+                <div class="maestro-filters" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem;" class="animate-fade-in animate-active">
+                    <button class="filter-btn active" data-filter="all" style="padding: 0.6rem 1.5rem; background: var(--primary); color: #0b0c10; border: none; border-radius: 99px; cursor: pointer; font-weight: 600; transition: var(--transition);">All Genres</button>
+                    <button class="filter-btn" data-filter="classical" style="padding: 0.6rem 1.5rem; background: rgba(255,255,255,0.05); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; cursor: pointer; font-weight: 600; transition: var(--transition);">Classical</button>
+                    <button class="filter-btn" data-filter="rock" style="padding: 0.6rem 1.5rem; background: rgba(255,255,255,0.05); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; cursor: pointer; font-weight: 600; transition: var(--transition);">Rock & Band</button>
+                    <button class="filter-btn" data-filter="folk" style="padding: 0.6rem 1.5rem; background: rgba(255,255,255,0.05); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; cursor: pointer; font-weight: 600; transition: var(--transition);">Folk</button>
+                    <button class="filter-btn" data-filter="instrumental" style="padding: 0.6rem 1.5rem; background: rgba(255,255,255,0.05); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 99px; cursor: pointer; font-weight: 600; transition: var(--transition);">Instrumental</button>
+                </div>
+
+                <!-- Maestros Grid -->
+                <div class="maestros-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                    
+                    <!-- Maestro 1 -->
+                    <div class="maestro-card" data-category="classical" style="background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; transition: var(--transition);">
+                        <div class="img-wrapper"><img src="images/hero-main.jpg" alt="Smt. Rezwana Choudhury Bannya" class="course-img" style="height: 250px;" /></div>
+                        <div style="padding: 1.5rem;">
+                            <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Classical & Rabindra Sangeet</span>
+                            <h4 style="margin: 0.5rem 0;">Smt. Rezwana Choudhury Bannya</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">One of the most celebrated exponents of Rabindra Sangeet, bringing the authentic Shantiniketan style to her teachings.</p>
+                            <a href="course-details.html" class="btn-primary" style="display: inline-block; width: 100%; text-align: center; padding: 0.6rem;">View Courses</a>
+                        </div>
+                    </div>
+
+                    <!-- Maestro 2 -->
+                    <div class="maestro-card" data-category="rock" style="background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; transition: var(--transition);">
+                        <div class="img-wrapper"><img src="images/legend-james.png" alt="James" class="course-img" style="height: 250px;" /></div>
+                        <div style="padding: 1.5rem;">
+                            <span style="font-size: 0.8rem; color: #e74c3c; text-transform: uppercase; letter-spacing: 1px;">Rock & Alternative</span>
+                            <h4 style="margin: 0.5rem 0;">Faruq Mahfuz Anam (James)</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">The "Guru" of Nagar Baul. Master the emotional grit, psychedelic blues, and unparalleled stage presence of Bangla rock.</p>
+                            <a href="course-details.html" class="btn-primary" style="display: inline-block; width: 100%; text-align: center; padding: 0.6rem; background: #e74c3c; color: white;">View Courses</a>
+                        </div>
+                    </div>
+
+                    <!-- Maestro 3 -->
+                    <div class="maestro-card" data-category="instrumental" style="background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; transition: var(--transition);">
+                        <div class="img-wrapper"><img src="images/course-tabla.jpg" alt="Zakir Hussain" class="course-img" style="height: 250px;" /></div>
+                        <div style="padding: 1.5rem;">
+                            <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Percussion</span>
+                            <h4 style="margin: 0.5rem 0;">Pdt. Anindo Chatterjee</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Learn the intricacies of Farrukhabad Gharana. Focuses on Taals, Bol creation, and classical accompaniment.</p>
+                            <a href="course-details.html" class="btn-primary" style="display: inline-block; width: 100%; text-align: center; padding: 0.6rem;">View Courses</a>
+                        </div>
+                    </div>
+
+                    <!-- Maestro 4 -->
+                    <div class="maestro-card" data-category="folk" style="background: var(--surface); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; overflow: hidden; transition: var(--transition);">
+                        <div class="img-wrapper"><img src="images/course-nazrul.jpg" alt="Folk Singer" class="course-img" style="height: 250px;" /></div>
+                        <div style="padding: 1.5rem;">
+                            <span style="font-size: 0.8rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px;">Baul & Lalon Geeti</span>
+                            <h4 style="margin: 0.5rem 0;">Parijat Baul</h4>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Dive into the mystic philosophy of Lalon Shah and learn the soulful projection of authentic Baul singing.</p>
+                            <a href="course-details.html" class="btn-primary" style="display: inline-block; width: 100%; text-align: center; padding: 0.6rem;">View Courses</a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer-area">
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#contact">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="#">Rabindra Sangeet</a></li>
+                    <li><a href="#">Nazrul Geeti</a></li>
+                    <li><a href="#">Folk Music</a></li>
+                    <li><a href="#">Bangla Band Music</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="maestros.html">Our Maestros</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="social-links">
+                <h4>Find us at</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"
+                        ><i class="fab fa-facebook-f"></i
+                    ></a>
+                    <a href="#" aria-label="Instagram"
+                        ><i class="fab fa-instagram"></i
+                    ></a>
+                    <a href="#" aria-label="YouTube"
+                        ><i class="fab fa-youtube"></i
+                    ></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="modal-overlay">
+            <div class="modal-container">
+                <button class="modal-close" id="modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-content">
+                    <h2 id="modal-title">Sign In</h2>
+                    <form id="auth-form" class="auth-form">
+                        <div class="input-group" id="name-group" style="display: none;">
+                            <label for="auth-name">Full Name</label>
+                            <input type="text" id="auth-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="input-group">
+                            <label for="auth-email">Email</label>
+                            <input type="email" id="auth-email" required placeholder="Enter your email">
+                        </div>
+                        <div class="input-group">
+                            <label for="auth-password">Password</label>
+                            <input type="password" id="auth-password" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn-primary w-100" id="auth-submit">Sign In</button>
+                    </form>
+                    <p class="auth-switch">
+                        <span id="auth-switch-text">Don't have an account?</span>
+                        <button type="button" id="auth-switch-btn">Sign Up</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Modal -->
+        <div id="media-modal" class="modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 1000; background: rgba(0,0,0,0.9);">
+            <div class="modal-container" style="background: transparent; border: none; box-shadow: none; max-width: 800px; width: 90%; text-align: center;">
+                <button class="modal-close" id="media-modal-close" aria-label="Close media" style="position: absolute; top: -40px; right: 0; background: transparent; border: none; color: white; font-size: 2rem; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <div id="media-content-container" style="border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.8);">
+                    <!-- Video iframe will be injected here by JS -->
+                </div>
+            </div>
+        </div>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
+
+
+
+
+
