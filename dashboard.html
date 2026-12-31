@@ -4,10 +4,10 @@
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Beats Of Souls | Master Bangla Music</title>
+        <title>Student Dashboard | Beats Of Souls</title>
         <meta
             name="description"
-            content="Premium online learning platform for Bangla Music. Master Rabindra Sangeet, Nazrul Geeti, Classical, and Folk music with expert Maestros."
+            content="Track your enrolled Bangla music courses, module progress, practice streak, Virtual Tanpura, and Taal metronome."
         />
         <meta
             name="keywords"
@@ -18,7 +18,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
             rel="stylesheet"
         />
         <link
@@ -28,7 +28,9 @@
             crossorigin="anonymous"
             referrerpolicy="no-referrer"
         />
+        <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
         <link rel="stylesheet" href="css/style.css" />
+        <script src="js/theme.js"></script>
         <meta property="og:title" content="Beats Of Souls" />
         <meta
             property="og:description"
@@ -41,9 +43,15 @@
     <body>
         <header class="header">
             <div class="header-area">
-                <a href="#home" class="logo" aria-label="Beats Of Souls home page">
+                <a href="index.html" class="logo" aria-label="Beats Of Souls home page">
                     <i class="fa-solid fa-compact-disc"></i> Beats Of Souls
                 </a>
+
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language between English and Bangla">
+                    <span class="lang-opt" data-lang-opt="en">EN</span>
+                    <span class="lang-sep" aria-hidden="true">|</span>
+                    <span class="lang-opt" data-lang-opt="bn">বাংলা</span>
+                </button>
 
                 <input
                     type="checkbox"
@@ -63,15 +71,16 @@
                 <div class="nav-wrapper">
                     <nav class="nav-menu" aria-label="Main navigation">
                         <ul>
-                            <li><a href="index.html">Discover</a></li>
-                            <li><a href="index.html#about">Our Heritage</a></li>
-                            <li><a href="index.html#apprenticeship">Maestros</a></li>
-                            <li><a href="index.html#courses">Programs</a></li>
+                            <li><a href="index.html#home" data-i18n="nav.discover">Discover</a></li>
+                            <li><a href="index.html#about" data-i18n="nav.heritage">Our Heritage</a></li>
+                            <li><a href="maestros.html" data-i18n="nav.maestros">Maestros</a></li>
+                            <li><a href="index.html#courses" data-i18n="nav.programs">Programs</a></li>
+                            <li><a href="concerts.html" data-i18n="nav.concerts">Concerts</a></li>
                         </ul>
                     </nav>
                     <div class="auth-buttons" id="auth-buttons">
-                        <button class="btn-signin" id="btn-login-modal" type="button">Log In</button>
-                        <button class="btn-login" id="btn-signup-modal" type="button">Join Academy</button>
+                        <button class="btn-signin" id="btn-login-modal" type="button" data-i18n="auth.login">Log In</button>
+                        <button class="btn-login" id="btn-signup-modal" type="button" data-i18n="auth.signup">Join Academy</button>
                     </div>
                     
                     <div class="user-profile" id="user-profile" style="display: none;">
@@ -88,6 +97,7 @@
                             <ul class="dropdown-menu">
                                 <li><a href="dashboard.html#profile"><i class="fa-solid fa-user"></i> My Profile</a></li>
                                 <li><a href="dashboard.html#courses"><i class="fa-solid fa-book"></i> My Courses</a></li>
+                                <li><a href="dashboard.html#tickets"><i class="fa-solid fa-ticket"></i> My Tickets</a></li>
                                 <li><a href="dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
                                 <li class="logout-item"><button type="button" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button></li>
                             </ul>
@@ -97,14 +107,15 @@
             </div>
         </header>
 
-        <main class="main-content dashboard-page" style="max-width: 1280px; margin: 4rem auto; padding: 0 2rem; display: grid; grid-template-columns: 250px 1fr; gap: 3rem; min-height: 60vh;">
+        <main class="main-content dashboard-page">
             <aside class="dashboard-sidebar" style="background: var(--surface); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.06); padding: 2rem 1.5rem;">
-                <h3 style="margin-bottom: 2rem; font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">Dashboard</h3>
+                <h3 data-i18n="dash.title" style="margin-bottom: 2rem; font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">Dashboard</h3>
                 <ul style="display: flex; flex-direction: column; gap: 0.5rem; list-style: none;">
-                    <li><a href="#profile" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-user" style="margin-right: 10px;"></i> My Profile</a></li>
-                    <li><a href="#courses" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-book" style="margin-right: 10px;"></i> My Courses</a></li>
-                    <li><a href="#riyaz" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-om" style="margin-right: 10px;"></i> Riyaz Tools</a></li>
-                    <li><a href="#settings" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-gear" style="margin-right: 10px;"></i> Settings</a></li>
+                    <li><a href="#profile" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-user" style="margin-right: 10px;"></i> <span data-i18n="dash.profile">My Profile</span></a></li>
+                    <li><a href="#courses" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-book" style="margin-right: 10px;"></i> <span data-i18n="dash.courses">My Courses</span></a></li>
+                    <li><a href="#tickets" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-ticket" style="margin-right: 10px;"></i> <span data-i18n="dash.tickets">My Tickets</span></a></li>
+                    <li><a href="#riyaz" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-om" style="margin-right: 10px;"></i> <span data-i18n="dash.riyaz">Riyaz Studio</span></a></li>
+                    <li><a href="#settings" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; color: var(--text-muted); text-decoration: none; transition: background 0.2s;"><i class="fa-solid fa-gear" style="margin-right: 10px;"></i> <span data-i18n="dash.settings">Settings</span></a></li>
                 </ul>
             </aside>
 
@@ -132,60 +143,198 @@
                     </div>
                 </div>
 
+                <div id="tickets" class="dash-section" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                        <h2>My Concert Tickets</h2>
+                        <a href="concerts.html" style="color: var(--primary); font-size: 0.9rem; font-weight: 600;">+ Browse Concerts</a>
+                    </div>
+                    <div id="dash-tickets-list"></div>
+                </div>
+
                 <div id="riyaz" class="dash-section" style="display: none;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                        <h2>Riyaz (Practice) Tools</h2>
-                        <div style="background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); padding: 0.5rem 1rem; border-radius: 99px; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
-                            <i class="fa-solid fa-fire"></i>
-                            <strong>Streak: <span id="riyaz-streak">5</span> Days</strong>
+                    <div class="riyaz-header-row">
+                        <div>
+                            <h2>Riyaz (Practice) Studio</h2>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">Tune up, lock your rhythm, and track daily practice.</p>
+                        </div>
+                        <div class="riyaz-stats-bar">
+                            <div class="riyaz-pill">
+                                <i class="fa-solid fa-fire"></i>
+                                <span>Streak: <strong id="riyaz-streak">0</strong> Days</span>
+                            </div>
+                            <div class="riyaz-pill">
+                                <i class="fa-solid fa-clock"></i>
+                                <span>Today: <strong id="riyaz-today-mins">0</strong> min</span>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 2rem;">
-                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
-                            <i class="fa-solid fa-guitar" style="font-size: 2rem; color: var(--primary);"></i>
+
+                    <div class="riyaz-timer-card">
+                        <div class="riyaz-timer-info">
+                            <i class="fa-solid fa-stopwatch"></i>
                             <div>
-                                <h3 style="margin: 0; font-size: 1.2rem;">Virtual Tanpura</h3>
-                                <p style="margin: 0; font-size: 0.9rem; color: var(--text-muted);">Drone accompaniment for pitch perfect practice</p>
+                                <span class="riyaz-label">Session Timer</span>
+                                <div class="riyaz-timer-display" id="riyaz-timer-display">00:00</div>
+                            </div>
+                        </div>
+                        <div class="riyaz-timer-actions">
+                            <button type="button" id="btn-timer-toggle" class="btn-primary">
+                                <i class="fa-solid fa-play"></i> <span>Start Session</span>
+                            </button>
+                            <button type="button" id="btn-timer-reset" class="btn-secondary-ghost">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="riyaz-grid">
+                        <div class="riyaz-card">
+                            <div class="riyaz-card-head">
+                                <span class="riyaz-icon"><i class="fa-solid fa-music"></i></span>
+                                <div>
+                                    <h3>Virtual Tanpura</h3>
+                                    <p>Cyclic plucked 4-string drone with jawari shimmer</p>
+                                </div>
+                            </div>
+
+                            <div class="tanpura-strings" aria-hidden="true">
+                                <span class="string-dot" data-string="0">Pa</span>
+                                <span class="string-dot" data-string="1">Sa</span>
+                                <span class="string-dot" data-string="2">Sa</span>
+                                <span class="string-dot" data-string="3">Sa</span>
+                            </div>
+
+                            <div class="tanpura-controls">
+                                <div>
+                                    <label for="tanpura-pitch" class="riyaz-field-label">Pitch / Sur (Sa)</label>
+                                    <select id="tanpura-pitch" class="riyaz-select">
+                                        <option value="G">G (5th White)</option>
+                                        <option value="G#">G# (4th Black)</option>
+                                        <option value="A">A (6th White)</option>
+                                        <option value="A#">A# (5th Black)</option>
+                                        <option value="B">B (7th White)</option>
+                                        <option value="C" selected>C (1st White)</option>
+                                        <option value="C#">C# (1st Black)</option>
+                                        <option value="D">D (2nd White)</option>
+                                        <option value="D#">D# (2nd Black)</option>
+                                        <option value="E">E (3rd White)</option>
+                                        <option value="F">F (4th White)</option>
+                                        <option value="F#">F# (3rd Black)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="tanpura-first-string" class="riyaz-field-label">1st String Tuning</label>
+                                    <select id="tanpura-first-string" class="riyaz-select">
+                                        <option value="Pa" selected>Pa (Fifth)</option>
+                                        <option value="Ma">Ma (Fourth)</option>
+                                        <option value="Ni">Ni (Seventh)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="tanpura-speed" class="riyaz-field-label">Pluck Tempo: <span id="tanpura-speed-val">Medium</span></label>
+                                    <input type="range" id="tanpura-speed" min="0.7" max="1.6" step="0.1" value="1.1" class="riyaz-range">
+                                </div>
+                                <div>
+                                    <label for="tanpura-volume" class="riyaz-field-label">Volume</label>
+                                    <input type="range" id="tanpura-volume" min="0" max="1" step="0.05" value="0.6" class="riyaz-range">
+                                </div>
+                            </div>
+
+                            <button type="button" id="btn-tanpura-toggle" class="btn-primary w-100 riyaz-action-btn">
+                                <i class="fa-solid fa-play"></i>
+                                <span id="tanpura-btn-text">Start Tanpura</span>
+                            </button>
+                        </div>
+
+                        <div class="riyaz-card">
+                            <div class="riyaz-card-head">
+                                <span class="riyaz-icon riyaz-icon-crimson"><i class="fa-solid fa-drum"></i></span>
+                                <div>
+                                    <h3>Tabla / Taal Metronome</h3>
+                                    <p>Classic rhythmic cycles with Sam, Tali &amp; Khali cues</p>
+                                </div>
+                            </div>
+
+                            <div class="taal-beats" id="taal-beats" aria-label="Taal beat cycle"></div>
+
+                            <div class="tanpura-controls">
+                                <div>
+                                    <label for="taal-select" class="riyaz-field-label">Taal Cycle</label>
+                                    <select id="taal-select" class="riyaz-select">
+                                        <option value="teental" selected>Teental (16 beats)</option>
+                                        <option value="kaharwa">Kaharwa (8 beats)</option>
+                                        <option value="dadra">Dadra (6 beats)</option>
+                                        <option value="jhaptal">Jhaptal (10 beats)</option>
+                                        <option value="ektaal">Ektaal (12 beats)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="taal-bpm" class="riyaz-field-label">Tempo: <strong id="taal-bpm-val">90</strong> BPM</label>
+                                    <input type="range" id="taal-bpm" min="50" max="200" step="2" value="90" class="riyaz-range">
+                                </div>
+                                <div style="grid-column: 1 / -1;">
+                                    <label for="taal-volume" class="riyaz-field-label">Volume</label>
+                                    <input type="range" id="taal-volume" min="0" max="1" step="0.05" value="0.7" class="riyaz-range">
+                                </div>
+                            </div>
+
+                            <button type="button" id="btn-taal-toggle" class="btn-primary w-100 riyaz-action-btn">
+                                <i class="fa-solid fa-play"></i>
+                                <span id="taal-btn-text">Start Taal</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="riyaz-card harmonium-card">
+                        <div class="harmonium-header">
+                            <div class="riyaz-card-head">
+                                <span class="riyaz-icon"><i class="fa-solid fa-keyboard"></i></span>
+                                <div>
+                                    <h3>Virtual Harmonium &amp; Sargam Keyboard</h3>
+                                    <p>Click keys, tap on mobile, or use keyboard <code>A–K</code>. Transposes with your Tanpura <strong>Sa</strong>.</p>
+                                </div>
+                            </div>
+                            <div class="harmonium-tools">
+                                <span class="harmonium-readout" id="harmonium-readout" aria-live="polite">Sa • Press a key</span>
+                                <button type="button" id="btn-sur-quiz" class="btn-secondary-ghost">
+                                    <i class="fa-solid fa-ear-listen"></i> <span id="sur-quiz-label">Sur Quiz</span>
+                                </button>
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
-                            <div>
-                                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Pitch / Sur</label>
-                                <select id="tanpura-pitch" style="width: 100%; padding: 0.8rem; background: #0b0c10; border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 8px;">
-                                    <option value="C">C (Sa = C)</option>
-                                    <option value="C#">C# (Sa = C#)</option>
-                                    <option value="D">D (Sa = D)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem;">Volume</label>
-                                <input type="range" id="tanpura-volume" min="0" max="1" step="0.1" value="0.5" style="width: 100%; margin-top: 10px;">
+                        <div class="sur-quiz-bar" id="sur-quiz-bar" style="display: none;">
+                            <span id="sur-quiz-prompt">Listen carefully and click the matching Sur key.</span>
+                            <div class="sur-quiz-actions">
+                                <span class="sur-quiz-score">Score: <strong id="sur-quiz-score">0</strong>/<span id="sur-quiz-total">0</span></span>
+                                <button type="button" id="btn-sur-replay" class="btn-secondary-ghost"><i class="fa-solid fa-rotate-right"></i> Replay</button>
+                                <button type="button" id="btn-sur-stop" class="btn-secondary-ghost">Exit Quiz</button>
                             </div>
                         </div>
 
-                        <button id="btn-tanpura-toggle" class="btn-primary" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 0.5rem; padding: 1rem;">
-                            <i class="fa-solid fa-play"></i>
-                            <span id="tanpura-btn-text">Start Tanpura</span>
-                        </button>
+                        <div class="harmonium-scroll">
+                            <div class="harmonium-keys" id="harmonium-keys" role="group" aria-label="Sargam harmonium keyboard"></div>
+                        </div>
                     </div>
                 </div>
 
                 <div id="settings" class="dash-section" style="display: none;">
                     <h2 style="margin-bottom: 1.5rem;">Account Settings</h2>
-                    <form style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 500px;">
+                    <form id="settings-form" style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 500px;">
                         <div>
-                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Email Notifications</label>
-                            <label style="display: flex; align-items: center; gap: 0.5rem;"><input type="checkbox" checked> Send me weekly progress reports</label>
+                            <span style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Email Notifications</span>
+                            <label for="notif-weekly" style="display: flex; align-items: center; gap: 0.5rem;"><input id="notif-weekly" type="checkbox" checked> Send me weekly progress reports</label>
                         </div>
                         <div>
-                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Theme Preference</label>
-                            <select style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 8px;">
-                                <option>Dark Theme (Default)</option>
+                            <label for="theme-preference" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Theme Preference</label>
+                            <select id="theme-preference" style="width: 100%; padding: 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 8px;">
+                                <option value="dark">Dark Theme (Default)</option>
+                                <option value="light">Light Theme (White)</option>
                             </select>
                         </div>
-                        <button type="button" class="btn-primary" style="align-self: flex-start; margin-top: 1rem;">Save Changes</button>
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                            <span id="settings-status" style="color: var(--primary); font-size: 0.9rem;" aria-live="polite"></span>
+                        </div>
                     </form>
                 </div>
 
@@ -194,20 +343,50 @@
 
         <script>
             document.addEventListener('DOMContentLoaded', () => {
+                const safeParse = (key, fallback = null) => {
+                    try {
+                        const raw = localStorage.getItem(key);
+                        return raw ? JSON.parse(raw) : fallback;
+                    } catch (e) {
+                        return fallback;
+                    }
+                };
+
+                const migrateEnrollments = () => {
+                    let list = safeParse('enrolled_courses', null);
+                    if (!Array.isArray(list)) list = [];
+                    const legacy = safeParse('enrolled_course', null);
+                    if (legacy && typeof legacy === 'object' && legacy.title) {
+                        const id = legacy.id || 'rabindra-sangeet';
+                        if (!list.some(c => c.id === id)) {
+                            list.push({
+                                id,
+                                title: legacy.title,
+                                image: (typeof legacy.image === 'string' ? legacy.image.replace(/\.(jpg|png)$/i, '.webp') : 'images/course-rabindra.webp'),
+                                completedModules: Array.isArray(legacy.completedModules) ? legacy.completedModules : []
+                            });
+                        }
+                        localStorage.removeItem('enrolled_course');
+                        localStorage.setItem('enrolled_courses', JSON.stringify(list));
+                    }
+                    return list;
+                };
+
                 // Dashboard Tabs Logic
                 const sections = document.querySelectorAll('.dash-section');
                 const links = document.querySelectorAll('.dash-link');
 
                 const showSection = (id) => {
+                    const targetId = document.getElementById(id) ? id : 'profile';
                     sections.forEach(s => s.style.display = 'none');
                     links.forEach(l => {
                         l.style.background = 'transparent';
                         l.style.color = 'var(--text-muted)';
                     });
 
-                    const activeSec = document.getElementById(id);
-                    const activeLink = document.querySelector(`.dash-link[href="#${id}"]`);
-                    
+                    const activeSec = document.getElementById(targetId);
+                    const activeLink = document.querySelector(`.dash-link[href="#${targetId}"]`);
+
                     if (activeSec) activeSec.style.display = 'block';
                     if (activeLink) {
                         activeLink.style.background = 'rgba(212,175,55,0.1)';
@@ -215,50 +394,673 @@
                     }
                 };
 
-                // Initial load
                 const hash = window.location.hash.replace('#', '') || 'profile';
                 showSection(hash);
-
-                // Hash change
                 window.addEventListener('hashchange', () => {
-                    const newHash = window.location.hash.replace('#', '');
-                    showSection(newHash);
+                    showSection(window.location.hash.replace('#', '') || 'profile');
                 });
 
-                // Populate user data
-                const user = JSON.parse(localStorage.getItem('beatsofsouls_user'));
-                if (user) {
+                // Populate & live-sync user data
+                const syncDashboardUser = () => {
+                    const user = safeParse('beatsofsouls_user');
                     const nameEl = document.getElementById('dash-user-name');
                     const emailEl = document.getElementById('dash-user-email');
-                    if (nameEl) nameEl.textContent = user.name;
-                    if (emailEl) emailEl.textContent = user.email;
-                }
+                    if (nameEl) nameEl.textContent = (user && user.name) ? user.name : 'Student';
+                    if (emailEl) emailEl.textContent = (user && user.email) ? user.email : 'student@example.com';
+                };
+                syncDashboardUser();
+                window.addEventListener('beatsofsouls:authchange', syncDashboardUser);
 
-                // Render Enrolled Course
-                const enrolledCourse = JSON.parse(localStorage.getItem('enrolled_course'));
-                if (enrolledCourse) {
+                // Multi-Course Rendering + Interactive Lesson Checklist
+                const lessonModal = document.getElementById('lesson-modal');
+                const lessonModalTitle = document.getElementById('lesson-modal-title');
+                const lessonModalList = document.getElementById('lesson-modal-list');
+                const lessonModalClose = document.getElementById('lesson-modal-close');
+                const lessonModalLink = document.getElementById('lesson-modal-link');
+
+                const closeLessonModal = () => {
+                    if (lessonModal) lessonModal.classList.remove('active');
+                };
+                if (lessonModalClose) lessonModalClose.addEventListener('click', closeLessonModal);
+                if (lessonModal) {
+                    lessonModal.addEventListener('click', (e) => {
+                        if (e.target === lessonModal) closeLessonModal();
+                    });
+                }
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lessonModal && lessonModal.classList.contains('active')) {
+                        closeLessonModal();
+                    }
+                });
+
+                const getCourseMeta = (entry) => {
+                    const catalog = (window.BOS_DATA && window.BOS_DATA.courses) || [];
+                    return catalog.find(c => c.id === entry.id) || {
+                        id: entry.id,
+                        title: entry.title || 'Enrolled Course',
+                        image: entry.image || 'images/course-rabindra.webp',
+                        modules: [
+                            { title: 'Module 1: Foundations', desc: 'Core concepts and guided practice.' },
+                            { title: 'Module 2: Repertoire', desc: 'Structured song studies.' },
+                            { title: 'Module 3: Performance', desc: 'Refining tone and stage readiness.' }
+                        ]
+                    };
+                };
+
+                const generateCertificate = (courseMeta) => {
+                    const user = safeParse('beatsofsouls_user');
+                    const studentName = (user && user.name) ? user.name : 'Music Scholar';
+                    const maestroMap = (window.BOS_DATA && window.BOS_DATA.maestros) || {};
+                    const maestro = maestroMap[courseMeta.maestroId] || { name: 'Beats Of Souls Faculty' };
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1600;
+                    canvas.height = 1130;
+                    const ctx = canvas.getContext('2d');
+
+                    // Background
+                    const bg = ctx.createRadialGradient(800, 420, 100, 800, 565, 950);
+                    bg.addColorStop(0, '#181d26');
+                    bg.addColorStop(1, '#0b0c10');
+                    ctx.fillStyle = bg;
+                    ctx.fillRect(0, 0, 1600, 1130);
+
+                    // Ornate double gold border
+                    ctx.strokeStyle = '#d4af37';
+                    ctx.lineWidth = 6;
+                    ctx.strokeRect(48, 48, 1504, 1034);
+                    ctx.strokeStyle = 'rgba(212, 175, 55, 0.4)';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(68, 68, 1464, 994);
+
+                    // Brand mark
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#d4af37';
+                    ctx.font = '700 26px Inter, sans-serif';
+                    ctx.fillText('BEATS OF SOULS ACADEMY', 800, 165);
+
+                    ctx.fillStyle = 'rgba(231, 76, 60, 0.9)';
+                    ctx.fillRect(720, 190, 160, 3);
+
+                    // Heading
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 72px Georgia, serif';
+                    ctx.fillText('Certificate of Completion', 800, 295);
+
+                    ctx.fillStyle = '#8c92ac';
+                    ctx.font = '400 26px Inter, sans-serif';
+                    ctx.fillText('THIS CERTIFIES THAT', 800, 375);
+
+                    // Student name
+                    ctx.fillStyle = '#d4af37';
+                    ctx.font = 'italic 700 66px Georgia, serif';
+                    ctx.fillText(studentName, 800, 470);
+
+                    ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(420, 500);
+                    ctx.lineTo(1180, 500);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#c5c6c7';
+                    ctx.font = '400 28px Inter, sans-serif';
+                    ctx.fillText('has successfully completed all modules of', 800, 575);
+
+                    // Course title
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 46px Georgia, serif';
+                    ctx.fillText(courseMeta.title, 800, 650);
+
+                    if (courseMeta.hours) {
+                        ctx.fillStyle = '#8c92ac';
+                        ctx.font = '500 22px Inter, sans-serif';
+                        ctx.fillText(`${courseMeta.subtitle || 'Program'}  •  ${courseMeta.hours}  •  100% Completed`, 800, 705);
+                    }
+
+                    // Signatures & date
+                    const todayStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    const certCode = `BOS-${new Date().getFullYear()}-${String(Math.abs(studentName.length * 7919 + courseMeta.title.length * 313)).padStart(4, '0').slice(0, 4)}`;
+
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(220, 880);
+                    ctx.lineTo(620, 880);
+                    ctx.moveTo(980, 880);
+                    ctx.lineTo(1380, 880);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'italic 600 28px Georgia, serif';
+                    ctx.fillText(maestro.name, 420, 855);
+                    ctx.font = '600 26px Inter, sans-serif';
+                    ctx.fillText(todayStr, 1180, 855);
+
+                    ctx.fillStyle = '#8c92ac';
+                    ctx.font = '500 18px Inter, sans-serif';
+                    ctx.fillText('LEAD MAESTRO', 420, 918);
+                    ctx.fillText('DATE ISSUED', 1180, 918);
+
+                    ctx.fillStyle = 'rgba(212, 175, 55, 0.75)';
+                    ctx.font = '600 18px Inter, sans-serif';
+                    ctx.fillText(`CERTIFICATE ID: ${certCode}`, 800, 1005);
+
+                    const link = document.createElement('a');
+                    const slug = (courseMeta.id || 'course').replace(/[^a-z0-9-]/gi, '-');
+                    link.download = `BeatsOfSouls-${slug}-Certificate.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+
+                    if (window.BOS && window.BOS.showToast) {
+                        window.BOS.showToast(`Certificate downloaded for ${courseMeta.title}!`);
+                    }
+                };
+
+                const openLessonChecklist = (entryId) => {
+                    const list = migrateEnrollments();
+                    const entry = list.find(c => c.id === entryId);
+                    if (!entry || !lessonModal || !lessonModalList) return;
+                    const meta = getCourseMeta(entry);
+                    if (!Array.isArray(entry.completedModules)) entry.completedModules = [];
+
+                    const certBanner = document.getElementById('lesson-cert-banner');
+                    const certBtn = document.getElementById('btn-modal-cert');
+                    const updateCertBanner = (doneArr) => {
+                        const isComplete = doneArr.length >= meta.modules.length && meta.modules.length > 0;
+                        if (certBanner) certBanner.style.display = isComplete ? 'flex' : 'none';
+                        if (certBtn) {
+                            certBtn.onclick = () => generateCertificate(meta);
+                        }
+                    };
+
+                    if (lessonModalTitle) lessonModalTitle.textContent = meta.title;
+                    if (lessonModalLink) lessonModalLink.href = `course-details.html?course=${encodeURIComponent(meta.id)}`;
+                    lessonModalList.textContent = '';
+
+                    meta.modules.forEach((mod, idx) => {
+                        const row = document.createElement('label');
+                        row.className = 'lesson-check-item';
+                        if (entry.completedModules.includes(idx)) row.classList.add('is-done');
+
+                        const cb = document.createElement('input');
+                        cb.type = 'checkbox';
+                        cb.checked = entry.completedModules.includes(idx);
+                        cb.addEventListener('change', () => {
+                            const updated = migrateEnrollments();
+                            const target = updated.find(c => c.id === entryId);
+                            if (!target) return;
+                            if (!Array.isArray(target.completedModules)) target.completedModules = [];
+                            if (cb.checked && !target.completedModules.includes(idx)) {
+                                target.completedModules.push(idx);
+                            } else if (!cb.checked) {
+                                target.completedModules = target.completedModules.filter(i => i !== idx);
+                            }
+                            localStorage.setItem('enrolled_courses', JSON.stringify(updated));
+                            row.classList.toggle('is-done', cb.checked);
+                            updateCertBanner(target.completedModules);
+                            renderEnrolledCourses();
+
+                // Render Concert Tickets
+                const renderMyTickets = () => {
+                    const container = document.getElementById('dash-tickets-list');
+                    if (!container || !window.BOS_TICKETS) return;
+                    const list = window.BOS_TICKETS.getTickets();
+                    container.textContent = '';
+
+                    if (list.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.style.cssText = 'padding: 3rem; border: 1px dashed rgba(255,255,255,0.2); border-radius: 12px; text-align: center;';
+                        const icon = document.createElement('i');
+                        icon.className = 'fa-solid fa-ticket';
+                        icon.style.cssText = 'font-size: 2.8rem; color: var(--text-muted); margin-bottom: 1rem;';
+                        const h4 = document.createElement('h4');
+                        h4.style.marginBottom = '0.5rem';
+                        h4.textContent = 'No Tickets Booked Yet';
+                        const p = document.createElement('p');
+                        p.style.cssText = 'color: var(--text-muted); margin-bottom: 1.5rem;';
+                        p.textContent = 'Grab passes to upcoming Bangla rock fests, Rabindra Sandhya, and folk shows.';
+                        const cta = document.createElement('a');
+                        cta.href = 'concerts.html';
+                        cta.className = 'btn-primary';
+                        cta.textContent = 'Explore Concerts';
+                        empty.append(icon, h4, p, cta);
+                        container.appendChild(empty);
+                        return;
+                    }
+
+                    const wrap = document.createElement('div');
+                    wrap.className = 'dash-tickets-grid';
+                    list.forEach(t => {
+                        const card = document.createElement('article');
+                        card.className = 'dash-ticket-card';
+
+                        const img = document.createElement('img');
+                        img.src = (typeof t.image === 'string' && t.image.startsWith('images/')) ? t.image : 'images/legend-warfaze.webp';
+                        img.alt = t.concertTitle || 'Concert';
+                        img.className = 'dash-ticket-img';
+
+                        const body = document.createElement('div');
+                        body.className = 'dash-ticket-body';
+
+                        const topRow = document.createElement('div');
+                        topRow.className = 'dash-ticket-top';
+                        const idBadge = document.createElement('span');
+                        idBadge.className = 'ticket-id-chip';
+                        idBadge.textContent = t.id;
+                        const payBadge = document.createElement('span');
+                        payBadge.className = 'ticket-pay-chip';
+                        payBadge.textContent = t.paymentMethod || 'bKash';
+                        topRow.append(idBadge, payBadge);
+
+                        const title = document.createElement('h4');
+                        title.textContent = t.concertTitle;
+
+                        const meta = document.createElement('p');
+                        meta.className = 'dash-ticket-meta';
+                        meta.textContent = `${t.dateLabel} • ${t.dayTime} • ${t.venue}`;
+
+                        const details = document.createElement('p');
+                        details.className = 'dash-ticket-detail';
+                        details.textContent = `${t.tierName} × ${t.qty}  •  ${window.BOS_TICKETS.formatBDT(t.total)}  •  TrxID: ${t.trxId}`;
+
+                        const actions = document.createElement('div');
+                        actions.className = 'dash-ticket-actions';
+                        const dlBtn = document.createElement('button');
+                        dlBtn.type = 'button';
+                        dlBtn.className = 'btn-primary';
+                        dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> E-Ticket';
+                        dlBtn.addEventListener('click', () => window.BOS_TICKETS.downloadETicket(t));
+
+                        const cancelBtn = document.createElement('button');
+                        cancelBtn.type = 'button';
+                        cancelBtn.className = 'btn-secondary-ghost';
+                        cancelBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> Cancel';
+                        cancelBtn.addEventListener('click', () => {
+                            window.BOS_TICKETS.cancelTicket(t.id);
+                            renderMyTickets();
+                            if (window.BOS && window.BOS.showToast) {
+                                window.BOS.showToast(`Cancelled ${t.id} and restored ${t.qty} seat(s).`);
+                            }
+                        });
+
+                        actions.append(dlBtn, cancelBtn);
+                        body.append(topRow, title, meta, details, actions);
+                        card.append(img, body);
+                        wrap.appendChild(card);
+                    });
+                    container.appendChild(wrap);
+                };
+                renderMyTickets();
+                        });
+
+                        const textWrap = document.createElement('div');
+                        const strong = document.createElement('strong');
+                        strong.textContent = mod.title;
+                        const desc = document.createElement('p');
+                        desc.textContent = mod.desc;
+                        textWrap.append(strong, desc);
+
+                        row.append(cb, textWrap);
+                        lessonModalList.appendChild(row);
+                    });
+
+                    updateCertBanner(entry.completedModules);
+                    lessonModal.classList.add('active');
+                };
+
+                const renderEnrolledCourses = () => {
                     const coursesDiv = document.getElementById('courses');
-                    coursesDiv.innerHTML = `
-                        <h2 style="margin-bottom: 1.5rem;">My Courses</h2>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
-                            <article class="course-card" style="cursor: pointer; background: var(--surface-solid); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);">
-                                <img src="${enrolledCourse.image}" alt="${enrolledCourse.title}" class="course-img" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,0.05);"/>
-                                <div class="course-card-body" style="padding: 1.5rem;">
-                                    <h6 style="font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-bright);">${enrolledCourse.title}</h6>
-                                    <div style="margin-top: 1rem;">
-                                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.3rem;">
-                                            <span>Progress</span>
-                                            <span>${enrolledCourse.progress}%</span>
-                                        </div>
-                                        <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
-                                            <div style="width: ${enrolledCourse.progress}%; height: 100%; background: var(--primary); border-radius: 3px;"></div>
-                                        </div>
-                                    </div>
-                                    <button class="btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 0.6rem; font-size: 0.9rem;">Continue Learning</button>
-                                </div>
-                            </article>
-                        </div>
-                    `;
+                    if (!coursesDiv) return;
+                    const list = migrateEnrollments();
+
+                    coursesDiv.textContent = '';
+                    const headingRow = document.createElement('div');
+                    headingRow.style.cssText = 'display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;';
+                    const heading = document.createElement('h2');
+                    heading.textContent = 'My Courses';
+                    const browseMore = document.createElement('a');
+                    browseMore.href = 'index.html#courses';
+                    browseMore.style.cssText = 'color: var(--primary); font-size: 0.9rem; font-weight: 600;';
+                    browseMore.textContent = '+ Browse Programs';
+                    headingRow.append(heading, browseMore);
+                    coursesDiv.appendChild(headingRow);
+
+                    if (list.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.style.cssText = 'padding: 3rem; border: 1px dashed rgba(255,255,255,0.2); border-radius: 12px; text-align: center;';
+                        const icon = document.createElement('i');
+                        icon.className = 'fa-solid fa-music';
+                        icon.style.cssText = 'font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem;';
+                        const h4 = document.createElement('h4');
+                        h4.style.marginBottom = '0.5rem';
+                        h4.textContent = 'No Courses Yet';
+                        const p = document.createElement('p');
+                        p.style.cssText = 'color: var(--text-muted); margin-bottom: 1.5rem;';
+                        p.textContent = "You haven't enrolled in any Maestros or Programs yet.";
+                        const cta = document.createElement('a');
+                        cta.href = 'index.html#courses';
+                        cta.className = 'btn-primary';
+                        cta.textContent = 'Browse Courses';
+                        empty.append(icon, h4, p, cta);
+                        coursesDiv.appendChild(empty);
+                        return;
+                    }
+
+                    const grid = document.createElement('div');
+                    grid.style.cssText = 'display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.75rem;';
+
+                    list.forEach(entry => {
+                        const meta = getCourseMeta(entry);
+                        const doneCount = Array.isArray(entry.completedModules)
+                            ? entry.completedModules.filter(i => i >= 0 && i < meta.modules.length).length
+                            : 0;
+                        const totalCount = meta.modules.length || 1;
+                        const progress = Math.round((doneCount / totalCount) * 100);
+
+                        const card = document.createElement('article');
+                        card.className = 'course-card';
+                        card.style.cssText = 'background: var(--surface-solid); border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.06);';
+
+                        const img = document.createElement('img');
+                        const safeImg = (typeof meta.image === 'string' && meta.image.startsWith('images/'))
+                            ? meta.image
+                            : 'images/course-rabindra.webp';
+                        img.src = safeImg;
+                        img.alt = meta.title;
+                        img.className = 'course-img';
+                        img.style.cssText = 'width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid rgba(255,255,255,0.05);';
+
+                        const body = document.createElement('div');
+                        body.className = 'course-card-body';
+                        body.style.padding = '1.35rem';
+
+                        const title = document.createElement('h6');
+                        title.style.cssText = 'font-size: 1.08rem; margin-bottom: 0.35rem; color: var(--text-bright);';
+                        title.textContent = meta.title;
+
+                        const progressWrap = document.createElement('div');
+                        progressWrap.style.marginTop = '0.85rem';
+                        const progressRow = document.createElement('div');
+                        progressRow.style.cssText = 'display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.35rem;';
+                        const lbl = document.createElement('span');
+                        lbl.textContent = `${doneCount} / ${totalCount} modules`;
+                        const val = document.createElement('span');
+                        val.textContent = `${progress}%`;
+                        progressRow.append(lbl, val);
+
+                        const track = document.createElement('div');
+                        track.style.cssText = 'width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;';
+                        const bar = document.createElement('div');
+                        bar.style.cssText = `width: ${progress}%; height: 100%; background: var(--primary); border-radius: 3px; transition: width 0.3s ease;`;
+                        track.appendChild(bar);
+                        progressWrap.append(progressRow, track);
+
+                        const actions = document.createElement('div');
+                        actions.style.cssText = 'display: flex; gap: 0.6rem; margin-top: 1.25rem;';
+
+                        const continueBtn = document.createElement('button');
+                        continueBtn.type = 'button';
+                        continueBtn.className = 'btn-primary';
+                        continueBtn.style.cssText = 'flex: 1; padding: 0.6rem 0.75rem; font-size: 0.85rem;';
+                        continueBtn.textContent = progress === 100 ? 'Review Modules' : 'Continue';
+                        continueBtn.addEventListener('click', () => openLessonChecklist(meta.id));
+
+                        const removeBtn = document.createElement('button');
+                        removeBtn.type = 'button';
+                        removeBtn.className = 'btn-secondary-ghost';
+                        removeBtn.style.cssText = 'padding: 0.6rem 0.75rem; font-size: 0.82rem;';
+                        removeBtn.setAttribute('aria-label', `Remove ${meta.title}`);
+                        removeBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                        removeBtn.addEventListener('click', () => {
+                            const updated = migrateEnrollments().filter(c => c.id !== meta.id);
+                            localStorage.setItem('enrolled_courses', JSON.stringify(updated));
+                            renderEnrolledCourses();
+
+                // Render Concert Tickets
+                const renderMyTickets = () => {
+                    const container = document.getElementById('dash-tickets-list');
+                    if (!container || !window.BOS_TICKETS) return;
+                    const list = window.BOS_TICKETS.getTickets();
+                    container.textContent = '';
+
+                    if (list.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.style.cssText = 'padding: 3rem; border: 1px dashed rgba(255,255,255,0.2); border-radius: 12px; text-align: center;';
+                        const icon = document.createElement('i');
+                        icon.className = 'fa-solid fa-ticket';
+                        icon.style.cssText = 'font-size: 2.8rem; color: var(--text-muted); margin-bottom: 1rem;';
+                        const h4 = document.createElement('h4');
+                        h4.style.marginBottom = '0.5rem';
+                        h4.textContent = 'No Tickets Booked Yet';
+                        const p = document.createElement('p');
+                        p.style.cssText = 'color: var(--text-muted); margin-bottom: 1.5rem;';
+                        p.textContent = 'Grab passes to upcoming Bangla rock fests, Rabindra Sandhya, and folk shows.';
+                        const cta = document.createElement('a');
+                        cta.href = 'concerts.html';
+                        cta.className = 'btn-primary';
+                        cta.textContent = 'Explore Concerts';
+                        empty.append(icon, h4, p, cta);
+                        container.appendChild(empty);
+                        return;
+                    }
+
+                    const wrap = document.createElement('div');
+                    wrap.className = 'dash-tickets-grid';
+                    list.forEach(t => {
+                        const card = document.createElement('article');
+                        card.className = 'dash-ticket-card';
+
+                        const img = document.createElement('img');
+                        img.src = (typeof t.image === 'string' && t.image.startsWith('images/')) ? t.image : 'images/legend-warfaze.webp';
+                        img.alt = t.concertTitle || 'Concert';
+                        img.className = 'dash-ticket-img';
+
+                        const body = document.createElement('div');
+                        body.className = 'dash-ticket-body';
+
+                        const topRow = document.createElement('div');
+                        topRow.className = 'dash-ticket-top';
+                        const idBadge = document.createElement('span');
+                        idBadge.className = 'ticket-id-chip';
+                        idBadge.textContent = t.id;
+                        const payBadge = document.createElement('span');
+                        payBadge.className = 'ticket-pay-chip';
+                        payBadge.textContent = t.paymentMethod || 'bKash';
+                        topRow.append(idBadge, payBadge);
+
+                        const title = document.createElement('h4');
+                        title.textContent = t.concertTitle;
+
+                        const meta = document.createElement('p');
+                        meta.className = 'dash-ticket-meta';
+                        meta.textContent = `${t.dateLabel} • ${t.dayTime} • ${t.venue}`;
+
+                        const details = document.createElement('p');
+                        details.className = 'dash-ticket-detail';
+                        details.textContent = `${t.tierName} × ${t.qty}  •  ${window.BOS_TICKETS.formatBDT(t.total)}  •  TrxID: ${t.trxId}`;
+
+                        const actions = document.createElement('div');
+                        actions.className = 'dash-ticket-actions';
+                        const dlBtn = document.createElement('button');
+                        dlBtn.type = 'button';
+                        dlBtn.className = 'btn-primary';
+                        dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> E-Ticket';
+                        dlBtn.addEventListener('click', () => window.BOS_TICKETS.downloadETicket(t));
+
+                        const cancelBtn = document.createElement('button');
+                        cancelBtn.type = 'button';
+                        cancelBtn.className = 'btn-secondary-ghost';
+                        cancelBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> Cancel';
+                        cancelBtn.addEventListener('click', () => {
+                            window.BOS_TICKETS.cancelTicket(t.id);
+                            renderMyTickets();
+                            if (window.BOS && window.BOS.showToast) {
+                                window.BOS.showToast(`Cancelled ${t.id} and restored ${t.qty} seat(s).`);
+                            }
+                        });
+
+                        actions.append(dlBtn, cancelBtn);
+                        body.append(topRow, title, meta, details, actions);
+                        card.append(img, body);
+                        wrap.appendChild(card);
+                    });
+                    container.appendChild(wrap);
+                };
+                renderMyTickets();
+                            if (window.BOS && window.BOS.showToast) {
+                                window.BOS.showToast(`Removed ${meta.title} from your dashboard.`);
+                            }
+                        });
+
+                        actions.append(continueBtn, removeBtn);
+                        body.append(title, progressWrap);
+                        if (progress === 100) {
+                            const certBtn = document.createElement('button');
+                            certBtn.type = 'button';
+                            certBtn.className = 'btn-cert-download';
+                            certBtn.innerHTML = '<i class="fa-solid fa-certificate"></i> Download Certificate';
+                            certBtn.addEventListener('click', () => generateCertificate(meta));
+                            body.appendChild(certBtn);
+                        }
+                        body.appendChild(actions);
+                        card.append(img, body);
+                        grid.appendChild(card);
+                    });
+
+                    coursesDiv.appendChild(grid);
+                };
+
+                renderEnrolledCourses();
+
+                // Render Concert Tickets
+                const renderMyTickets = () => {
+                    const container = document.getElementById('dash-tickets-list');
+                    if (!container || !window.BOS_TICKETS) return;
+                    const list = window.BOS_TICKETS.getTickets();
+                    container.textContent = '';
+
+                    if (list.length === 0) {
+                        const empty = document.createElement('div');
+                        empty.style.cssText = 'padding: 3rem; border: 1px dashed rgba(255,255,255,0.2); border-radius: 12px; text-align: center;';
+                        const icon = document.createElement('i');
+                        icon.className = 'fa-solid fa-ticket';
+                        icon.style.cssText = 'font-size: 2.8rem; color: var(--text-muted); margin-bottom: 1rem;';
+                        const h4 = document.createElement('h4');
+                        h4.style.marginBottom = '0.5rem';
+                        h4.textContent = 'No Tickets Booked Yet';
+                        const p = document.createElement('p');
+                        p.style.cssText = 'color: var(--text-muted); margin-bottom: 1.5rem;';
+                        p.textContent = 'Grab passes to upcoming Bangla rock fests, Rabindra Sandhya, and folk shows.';
+                        const cta = document.createElement('a');
+                        cta.href = 'concerts.html';
+                        cta.className = 'btn-primary';
+                        cta.textContent = 'Explore Concerts';
+                        empty.append(icon, h4, p, cta);
+                        container.appendChild(empty);
+                        return;
+                    }
+
+                    const wrap = document.createElement('div');
+                    wrap.className = 'dash-tickets-grid';
+                    list.forEach(t => {
+                        const card = document.createElement('article');
+                        card.className = 'dash-ticket-card';
+
+                        const img = document.createElement('img');
+                        img.src = (typeof t.image === 'string' && t.image.startsWith('images/')) ? t.image : 'images/legend-warfaze.webp';
+                        img.alt = t.concertTitle || 'Concert';
+                        img.className = 'dash-ticket-img';
+
+                        const body = document.createElement('div');
+                        body.className = 'dash-ticket-body';
+
+                        const topRow = document.createElement('div');
+                        topRow.className = 'dash-ticket-top';
+                        const idBadge = document.createElement('span');
+                        idBadge.className = 'ticket-id-chip';
+                        idBadge.textContent = t.id;
+                        const payBadge = document.createElement('span');
+                        payBadge.className = 'ticket-pay-chip';
+                        payBadge.textContent = t.paymentMethod || 'bKash';
+                        topRow.append(idBadge, payBadge);
+
+                        const title = document.createElement('h4');
+                        title.textContent = t.concertTitle;
+
+                        const meta = document.createElement('p');
+                        meta.className = 'dash-ticket-meta';
+                        meta.textContent = `${t.dateLabel} • ${t.dayTime} • ${t.venue}`;
+
+                        const details = document.createElement('p');
+                        details.className = 'dash-ticket-detail';
+                        details.textContent = `${t.tierName} × ${t.qty}  •  ${window.BOS_TICKETS.formatBDT(t.total)}  •  TrxID: ${t.trxId}`;
+
+                        const actions = document.createElement('div');
+                        actions.className = 'dash-ticket-actions';
+                        const dlBtn = document.createElement('button');
+                        dlBtn.type = 'button';
+                        dlBtn.className = 'btn-primary';
+                        dlBtn.innerHTML = '<i class="fa-solid fa-download"></i> E-Ticket';
+                        dlBtn.addEventListener('click', () => window.BOS_TICKETS.downloadETicket(t));
+
+                        const cancelBtn = document.createElement('button');
+                        cancelBtn.type = 'button';
+                        cancelBtn.className = 'btn-secondary-ghost';
+                        cancelBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> Cancel';
+                        cancelBtn.addEventListener('click', () => {
+                            window.BOS_TICKETS.cancelTicket(t.id);
+                            renderMyTickets();
+                            if (window.BOS && window.BOS.showToast) {
+                                window.BOS.showToast(`Cancelled ${t.id} and restored ${t.qty} seat(s).`);
+                            }
+                        });
+
+                        actions.append(dlBtn, cancelBtn);
+                        body.append(topRow, title, meta, details, actions);
+                        card.append(img, body);
+                        wrap.appendChild(card);
+                    });
+                    container.appendChild(wrap);
+                };
+                renderMyTickets();
+
+                // Settings persistence & live Theme switching
+                const settingsForm = document.getElementById('settings-form');
+                const notifWeekly = document.getElementById('notif-weekly');
+                const themeSelect = document.getElementById('theme-preference');
+                const settingsStatus = document.getElementById('settings-status');
+                const savedSettings = safeParse('beatsofsouls_settings');
+                if (savedSettings && notifWeekly && typeof savedSettings.weeklyEmails === 'boolean') {
+                    notifWeekly.checked = savedSettings.weeklyEmails;
+                }
+                if (themeSelect && window.BOS_THEME) {
+                    themeSelect.value = window.BOS_THEME.get();
+                    themeSelect.addEventListener('change', () => {
+                        const chosen = window.BOS_THEME.set(themeSelect.value);
+                        if (window.BOS && window.BOS.showToast) {
+                            window.BOS.showToast(chosen === 'light' ? 'Light theme enabled!' : 'Dark theme enabled!');
+                        }
+                    });
+                }
+                if (settingsForm) {
+                    settingsForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const chosenTheme = themeSelect ? themeSelect.value : 'dark';
+                        if (window.BOS_THEME) window.BOS_THEME.set(chosenTheme);
+                        localStorage.setItem('beatsofsouls_settings', JSON.stringify({
+                            weeklyEmails: notifWeekly ? notifWeekly.checked : true,
+                            theme: chosenTheme
+                        }));
+                        if (settingsStatus) {
+                            settingsStatus.textContent = 'Settings saved!';
+                            setTimeout(() => { settingsStatus.textContent = ''; }, 2500);
+                        }
+                        if (window.BOS && window.BOS.showToast) {
+                            window.BOS.showToast('Account settings saved!', 'success');
+                        }
+                    });
                 }
             });
         </script>
@@ -267,10 +1069,10 @@
             <div>
                 <h4>Explore</h4>
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#courses">Courses</a></li>
-                    <li><a href="#contact">Blog</a></li>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="index.html#contact">Blog</a></li>
                 </ul>
             </div>
 
@@ -311,9 +1113,9 @@
         </footer>
 
         <!-- Auth Modal -->
-        <div id="auth-modal" class="modal-overlay">
+        <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-container">
-                <button class="modal-close" id="modal-close" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+                <button class="modal-close" id="modal-close" type="button" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
                 <div class="modal-content">
                     <h2 id="modal-title">Sign In</h2>
                     <form id="auth-form" class="auth-form">
@@ -339,6 +1141,29 @@
             </div>
         </div>
 
+        <!-- Lesson Checklist Modal -->
+        <div id="lesson-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lesson-modal-title">
+            <div class="modal-container lesson-modal-container">
+                <button class="modal-close" id="lesson-modal-close" type="button" aria-label="Close syllabus checklist"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-content">
+                    <p class="eyebrow" style="margin-bottom: 0.75rem;">Course Progress</p>
+                    <h2 id="lesson-modal-title" style="text-align: left; font-size: 1.6rem; margin-bottom: 0.5rem;">Course Modules</h2>
+                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">Check off modules as you complete them. Progress saves automatically.</p>
+                    <div id="lesson-cert-banner" class="lesson-cert-banner" style="display: none;">
+                        <span><i class="fa-solid fa-award"></i> Congratulations! All modules completed.</span>
+                        <button type="button" id="btn-modal-cert" class="btn-primary"><i class="fa-solid fa-download"></i> Certificate</button>
+                    </div>
+                    <div id="lesson-modal-list" class="lesson-modal-list"></div>
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+                        <a id="lesson-modal-link" href="course-details.html" class="btn-primary" style="font-size: 0.88rem; padding: 0.65rem 1.25rem;">Open Course Page <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/data.js"></script>
+        <script src="js/concerts.js"></script>
+        <script src="js/i18n.js"></script>
         <script src="js/script.js"></script>
     </body>
 </html>

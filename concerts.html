@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Concerts &amp; Tickets | Beats Of Souls</title>
+        <meta
+            name="description"
+            content="Book tickets for live Bangla rock, Rabindra Sandhya, Baul folk, and indie concerts across Dhaka, Chattogram, and Sylhet."
+        />
+        <meta name="author" content="Beats Of Souls Team" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/theme.js"></script>
+        <meta property="og:title" content="Concerts & Tickets | Beats Of Souls" />
+        <meta property="og:description" content="Book live Bangla music concert tickets with instant digital e-tickets." />
+        <meta property="og:type" content="website" />
+    </head>
+
+    <body>
+        <header class="header">
+            <div class="header-area">
+                <a href="index.html" class="logo" aria-label="Beats Of Souls home page">
+                    <i class="fa-solid fa-compact-disc"></i> Beats Of Souls
+                </a>
+
+                <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language between English and Bangla">
+                    <span class="lang-opt" data-lang-opt="en">EN</span>
+                    <span class="lang-sep" aria-hidden="true">|</span>
+                    <span class="lang-opt" data-lang-opt="bn">বাংলা</span>
+                </button>
+
+                <input type="checkbox" id="nav-toggle" class="nav-checkbox" hidden />
+                <label for="nav-toggle" class="nav-toggle-btn" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars menu-open"></i>
+                    <i class="fa-solid fa-xmark menu-close"></i>
+                </label>
+
+                <div class="nav-wrapper">
+                    <nav class="nav-menu" aria-label="Main navigation">
+                        <ul>
+                            <li><a href="index.html#home" data-i18n="nav.discover">Discover</a></li>
+                            <li><a href="index.html#about" data-i18n="nav.heritage">Our Heritage</a></li>
+                            <li><a href="maestros.html" data-i18n="nav.maestros">Maestros</a></li>
+                            <li><a href="index.html#courses" data-i18n="nav.programs">Programs</a></li>
+                            <li><a class="active" href="concerts.html" data-i18n="nav.concerts">Concerts</a></li>
+                        </ul>
+                    </nav>
+                    <div class="auth-buttons" id="auth-buttons">
+                        <button class="btn-signin" id="btn-login-modal" type="button" data-i18n="auth.login">Log In</button>
+                        <button class="btn-login" id="btn-signup-modal" type="button" data-i18n="auth.signup">Join Academy</button>
+                    </div>
+
+                    <div class="user-profile" id="user-profile" style="display: none;">
+                        <button class="profile-btn" id="profile-toggle" aria-expanded="false" type="button">
+                            <div class="avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+                            <span class="user-name" id="display-user-name">Student</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-dropdown" id="profile-dropdown">
+                            <div class="dropdown-header">
+                                <strong id="dropdown-name">Student</strong>
+                                <span id="dropdown-email">student@example.com</span>
+                            </div>
+                            <ul class="dropdown-menu">
+                                <li><a href="dashboard.html#profile"><i class="fa-solid fa-user"></i> My Profile</a></li>
+                                <li><a href="dashboard.html#courses"><i class="fa-solid fa-book"></i> My Courses</a></li>
+                                <li><a href="dashboard.html#tickets"><i class="fa-solid fa-ticket"></i> My Tickets</a></li>
+                                <li><a href="dashboard.html#riyaz"><i class="fa-solid fa-om"></i> Riyaz Studio</a></li>
+                                <li><a href="dashboard.html#settings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                                <li class="logout-item"><button type="button" id="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content concerts-page">
+            <section class="concerts-header">
+                <div class="concerts-header-inner">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <a href="index.html">Home</a>
+                        <span aria-hidden="true">/</span>
+                        <span data-i18n="nav.concerts">Concerts</span>
+                    </nav>
+                    <p class="eyebrow eyebrow-center eyebrow-rock">
+                        <i class="fa-solid fa-ticket"></i> Live Events &amp; Shows
+                    </p>
+                    <h1><span class="maestros-title-plain" data-i18n="concerts.title_before">Upcoming </span><span data-i18n="concerts.title_accent">Concerts</span></h1>
+                    <p class="concerts-header-subtitle" data-i18n="concerts.subtitle">
+                        Grab official passes to Bangla rock fests, Rabindra Sandhya recitals, Baul utsab, and indie nights across Bangladesh.
+                    </p>
+                    <div class="maestros-meta" aria-label="Concert booking highlights">
+                        <span><i class="fa-solid fa-calendar-check"></i> 4 Upcoming Shows</span>
+                        <span><i class="fa-solid fa-qrcode"></i> Instant E-Ticket PNG</span>
+                        <span><i class="fa-solid fa-mobile-screen"></i> bKash / Nagad / Rocket / Card</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="concerts-section">
+                <div class="concerts-toolbar">
+                    <div class="concert-filters" role="group" aria-label="Filter concerts by genre">
+                        <button type="button" class="concert-filter-btn active" data-genre="all">All Genres</button>
+                        <button type="button" class="concert-filter-btn" data-genre="rock">Rock &amp; Indie</button>
+                        <button type="button" class="concert-filter-btn" data-genre="classical">Classical</button>
+                        <button type="button" class="concert-filter-btn" data-genre="folk">Folk &amp; Baul</button>
+                    </div>
+                    <div class="concert-city-wrap">
+                        <label for="concert-city-filter" class="sr-only">Filter by city</label>
+                        <select id="concert-city-filter" class="riyaz-select">
+                            <option value="all">All Cities</option>
+                            <option value="Dhaka">Dhaka</option>
+                            <option value="Chattogram">Chattogram</option>
+                            <option value="Sylhet">Sylhet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="concerts-grid" id="concerts-grid"></div>
+
+                <div class="concerts-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p><strong>Demo Ticketing Notice:</strong> Bookings, live seat counts, and downloadable E-Tickets are stored locally in your browser (<code>localStorage</code>). Real payment verification (bKash/Nagad/SSLCommerz) requires a backend server.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Ticket Checkout Modal -->
+        <div id="ticket-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ticket-modal-title">
+            <div class="modal-container ticket-modal-container">
+                <button class="modal-close" id="ticket-modal-close" type="button" aria-label="Close ticket modal"><i class="fa-solid fa-xmark"></i></button>
+
+                <div id="ticket-checkout-view">
+                    <p class="eyebrow" style="margin-bottom: 0.6rem;">Reserve Your Seats</p>
+                    <h2 id="ticket-modal-title" style="text-align: left; font-size: 1.65rem; margin-bottom: 0.25rem;">Concert Title</h2>
+                    <p id="ticket-modal-meta" class="ticket-modal-meta"></p>
+
+                    <form id="ticket-form" class="ticket-form">
+                        <div class="ticket-field-group">
+                            <span class="riyaz-field-label">Select Ticket Tier</span>
+                            <div class="ticket-tiers" id="ticket-tiers"></div>
+                        </div>
+
+                        <div class="ticket-qty-row">
+                            <span class="riyaz-field-label" style="margin: 0;">Quantity (max 8 per order)</span>
+                            <div class="qty-stepper">
+                                <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+                                <strong id="qty-value">1</strong>
+                                <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+
+                        <div class="assessment-row">
+                            <div class="input-group">
+                                <label for="tkt-name">Full Name</label>
+                                <input type="text" id="tkt-name" required placeholder="Your full name" />
+                            </div>
+                            <div class="input-group">
+                                <label for="tkt-phone">Phone Number</label>
+                                <input type="tel" id="tkt-phone" required placeholder="01XXXXXXXXX" />
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="tkt-email">Email Address</label>
+                            <input type="email" id="tkt-email" required placeholder="you@example.com" />
+                        </div>
+
+                        <div class="ticket-field-group">
+                            <span class="riyaz-field-label">Payment Method</span>
+                            <div class="payment-methods" id="payment-methods">
+                                <label class="pay-opt is-selected"><input type="radio" name="payMethod" value="bKash" checked /> bKash</label>
+                                <label class="pay-opt"><input type="radio" name="payMethod" value="Nagad" /> Nagad</label>
+                                <label class="pay-opt"><input type="radio" name="payMethod" value="Rocket" /> Rocket</label>
+                                <label class="pay-opt"><input type="radio" name="payMethod" value="Card" /> Card</label>
+                            </div>
+                            <p class="pay-hint" id="pay-hint">Demo bKash Merchant: <strong>01700-000000</strong> (Send Money &amp; paste TrxID below)</p>
+                        </div>
+
+                        <div class="input-group" id="trx-group">
+                            <label for="tkt-trx">Transaction ID (Demo)</label>
+                            <input type="text" id="tkt-trx" placeholder="e.g. BL9K38XQ2 (optional for demo)" />
+                        </div>
+
+                        <div class="ticket-summary">
+                            <div>
+                                <span>Total Payable</span>
+                                <strong id="ticket-total">৳800</strong>
+                            </div>
+                            <button type="submit" class="btn-primary" id="btn-confirm-ticket">
+                                Confirm Booking <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="ticket-success-view" class="ticket-success-view" style="display: none;">
+                    <span class="ticket-success-icon"><i class="fa-solid fa-circle-check"></i></span>
+                    <h2>Tickets Confirmed!</h2>
+                    <p id="ticket-success-text" class="ticket-modal-meta"></p>
+                    <div class="ticket-success-id" id="ticket-success-id">BOS-TKT-00000</div>
+                    <div class="ticket-success-actions">
+                        <button type="button" class="btn-primary" id="btn-download-new-ticket">
+                            <i class="fa-solid fa-download"></i> Download E-Ticket (PNG)
+                        </button>
+                        <a href="dashboard.html#tickets" class="btn-secondary-ghost">
+                            <i class="fa-solid fa-ticket"></i> View My Tickets
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer-area">
+            <div>
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="concerts.html">Concerts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="course-details.html?course=rabindra-sangeet">Rabindra Sangeet</a></li>
+                    <li><a href="course-details.html?course=nazrul-geeti">Nazrul Geeti</a></li>
+                    <li><a href="course-details.html?course=tabla-fundamentals">Tabla Fundamentals</a></li>
+                    <li><a href="course-details.html?course=rock-vocals">Bangla Band Music</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="maestros.html">Our Maestros</a></li>
+                    <li><a href="dashboard.html#tickets">My Tickets</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+
+            <div class="social-links">
+                <h4>Find us at</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Auth Modal -->
+        <div id="auth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-container">
+                <button class="modal-close" id="modal-close" type="button" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-content">
+                    <h2 id="modal-title">Sign In</h2>
+                    <form id="auth-form" class="auth-form">
+                        <div class="input-group" id="name-group" style="display: none;">
+                            <label for="auth-name">Full Name</label>
+                            <input type="text" id="auth-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="input-group">
+                            <label for="auth-email">Email</label>
+                            <input type="email" id="auth-email" required placeholder="Enter your email">
+                        </div>
+                        <div class="input-group">
+                            <label for="auth-password">Password</label>
+                            <input type="password" id="auth-password" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn-primary w-100" id="auth-submit">Sign In</button>
+                    </form>
+                    <p class="auth-switch">
+                        <span id="auth-switch-text">Don't have an account?</span>
+                        <button type="button" id="auth-switch-btn">Sign Up</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/data.js"></script>
+        <script src="js/concerts.js"></script>
+        <script src="js/i18n.js"></script>
+        <script src="js/script.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const grid = document.getElementById('concerts-grid');
+                const genreBtns = document.querySelectorAll('.concert-filter-btn');
+                const citySelect = document.getElementById('concert-city-filter');
+                const modal = document.getElementById('ticket-modal');
+                const closeBtn = document.getElementById('ticket-modal-close');
+                const checkoutView = document.getElementById('ticket-checkout-view');
+                const successView = document.getElementById('ticket-success-view');
+                const tiersWrap = document.getElementById('ticket-tiers');
+                const qtyMinus = document.getElementById('qty-minus');
+                const qtyPlus = document.getElementById('qty-plus');
+                const qtyValue = document.getElementById('qty-value');
+                const totalEl = document.getElementById('ticket-total');
+                const ticketForm = document.getElementById('ticket-form');
+                const payHint = document.getElementById('pay-hint');
+                const trxGroup = document.getElementById('trx-group');
+
+                let activeGenre = 'all';
+                let activeCity = 'all';
+                let activeConcert = null;
+                let selectedTier = null;
+                let selectedQty = 1;
+                let lastCreatedTicket = null;
+
+                const API = window.BOS_TICKETS;
+                const CONCERTS = window.BOS_CONCERTS || [];
+
+                const renderConcerts = () => {
+                    grid.textContent = '';
+                    const filtered = CONCERTS.filter(c =>
+                        (activeGenre === 'all' || c.genre === activeGenre) &&
+                        (activeCity === 'all' || c.city === activeCity)
+                    );
+
+                    if (filtered.length === 0) {
+                        const empty = document.createElement('p');
+                        empty.className = 'concerts-empty';
+                        empty.textContent = 'No concerts match your filter. Try another city or genre.';
+                        grid.appendChild(empty);
+                        return;
+                    }
+
+                    filtered.forEach(c => {
+                        const remaining = API.getTotalRemaining(c);
+                        const minPrice = Math.min(...c.tiers.map(t => t.price));
+                        const soldOut = remaining <= 0;
+
+                        const card = document.createElement('article');
+                        card.className = `concert-card ${c.genre === 'rock' ? 'concert-card--rock' : ''}`.trim();
+
+                        const media = document.createElement('div');
+                        media.className = 'concert-media';
+                        const img = document.createElement('img');
+                        img.src = c.image;
+                        img.alt = c.title;
+                        img.style.objectPosition = c.imagePos || 'center';
+                        img.loading = 'lazy';
+                        img.decoding = 'async';
+
+                        const dateBadge = document.createElement('span');
+                        dateBadge.className = 'concert-date-badge';
+                        dateBadge.textContent = c.dateLabel;
+
+                        const genreBadge = document.createElement('span');
+                        genreBadge.className = `maestro-badge ${c.genre === 'rock' ? 'maestro-badge--rock' : ''}`.trim();
+                        genreBadge.style.left = 'auto';
+                        genreBadge.style.right = '0.85rem';
+                        genreBadge.textContent = c.genreLabel;
+
+                        media.append(img, dateBadge, genreBadge);
+
+                        const body = document.createElement('div');
+                        body.className = 'concert-body';
+
+                        const cityKicker = document.createElement('span');
+                        cityKicker.className = 'concert-city-kicker';
+                        cityKicker.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${c.city}`;
+
+                        const h3 = document.createElement('h3');
+                        h3.textContent = c.title;
+
+                        const venue = document.createElement('p');
+                        venue.className = 'concert-venue';
+                        venue.textContent = `${c.dayTime} • ${c.venue}`;
+
+                        const desc = document.createElement('p');
+                        desc.className = 'concert-desc';
+                        desc.textContent = c.description;
+
+                        const lineup = document.createElement('ul');
+                        lineup.className = 'legend-bands';
+                        c.lineup.forEach(artist => {
+                            const li = document.createElement('li');
+                            li.textContent = artist;
+                            lineup.appendChild(li);
+                        });
+
+                        const footer = document.createElement('div');
+                        footer.className = 'concert-footer';
+
+                        const priceWrap = document.createElement('div');
+                        priceWrap.className = 'concert-price-wrap';
+                        const fromSpan = document.createElement('span');
+                        fromSpan.textContent = soldOut ? 'Status' : 'From';
+                        const priceStrong = document.createElement('strong');
+                        priceStrong.textContent = soldOut ? 'Sold Out' : API.formatBDT(minPrice);
+                        const seatsSpan = document.createElement('small');
+                        seatsSpan.textContent = soldOut ? '0 seats left' : `${remaining} seats left`;
+                        priceWrap.append(fromSpan, priceStrong, seatsSpan);
+
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `btn-primary concert-book-btn ${c.genre === 'rock' ? 'maestro-cta--rock' : ''}`.trim();
+                        btn.disabled = soldOut;
+                        btn.innerHTML = soldOut ? 'Sold Out' : '<i class="fa-solid fa-ticket"></i> Get Tickets';
+                        btn.addEventListener('click', () => openTicketModal(c));
+
+                        footer.append(priceWrap, btn);
+                        body.append(cityKicker, h3, venue, desc, lineup, footer);
+                        card.append(media, body);
+                        grid.appendChild(card);
+                    });
+                };
+
+                const updateCheckoutTotal = () => {
+                    if (!selectedTier) {
+                        totalEl.textContent = '৳0';
+                        return;
+                    }
+                    qtyValue.textContent = String(selectedQty);
+                    totalEl.textContent = API.formatBDT(selectedTier.price * selectedQty);
+                };
+
+                const renderTiers = () => {
+                    tiersWrap.textContent = '';
+                    activeConcert.tiers.forEach(tier => {
+                        const left = API.getRemainingSeats(activeConcert.id, tier.id);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `tier-card ${selectedTier && selectedTier.id === tier.id ? 'is-selected' : ''}`.trim();
+                        btn.disabled = left <= 0;
+
+                        const top = document.createElement('div');
+                        top.className = 'tier-top';
+                        const name = document.createElement('strong');
+                        name.textContent = tier.name;
+                        const price = document.createElement('span');
+                        price.textContent = API.formatBDT(tier.price);
+                        top.append(name, price);
+
+                        const sub = document.createElement('small');
+                        sub.textContent = left > 0 ? `${tier.desc} • ${left} left` : 'Sold Out';
+
+                        btn.append(top, sub);
+                        btn.addEventListener('click', () => {
+                            selectedTier = tier;
+                            selectedQty = Math.min(selectedQty, Math.min(8, left)) || 1;
+                            renderTiers();
+                            updateCheckoutTotal();
+                        });
+                        tiersWrap.appendChild(btn);
+                    });
+                };
+
+                const openTicketModal = (concert) => {
+                    activeConcert = concert;
+                    selectedTier = concert.tiers.find(t => API.getRemainingSeats(concert.id, t.id) > 0) || concert.tiers[0];
+                    selectedQty = 1;
+                    lastCreatedTicket = null;
+
+                    document.getElementById('ticket-modal-title').textContent = concert.title;
+                    document.getElementById('ticket-modal-meta').textContent = `${concert.dateLabel} • ${concert.dayTime} • ${concert.venue}`;
+
+                    // Prefill if logged in
+                    try {
+                        const user = JSON.parse(localStorage.getItem('beatsofsouls_user'));
+                        if (user) {
+                            const n = document.getElementById('tkt-name');
+                            const e = document.getElementById('tkt-email');
+                            if (n && !n.value && user.name) n.value = user.name;
+                            if (e && !e.value && user.email) e.value = user.email;
+                        }
+                    } catch (err) {}
+
+                    checkoutView.style.display = 'block';
+                    successView.style.display = 'none';
+                    renderTiers();
+                    updateCheckoutTotal();
+                    modal.classList.add('active');
+                };
+
+                const closeTicketModal = () => {
+                    modal.classList.remove('active');
+                };
+
+                closeBtn.addEventListener('click', closeTicketModal);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeTicketModal();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) closeTicketModal();
+                });
+
+                qtyMinus.addEventListener('click', () => {
+                    if (selectedQty > 1) {
+                        selectedQty -= 1;
+                        updateCheckoutTotal();
+                    }
+                });
+                qtyPlus.addEventListener('click', () => {
+                    if (!activeConcert || !selectedTier) return;
+                    const max = Math.min(8, API.getRemainingSeats(activeConcert.id, selectedTier.id));
+                    if (selectedQty < max) {
+                        selectedQty += 1;
+                        updateCheckoutTotal();
+                    }
+                });
+
+                const payHints = {
+                    bKash: 'Demo bKash Merchant: <strong>01700-000000</strong> (Send Money & paste TrxID below)',
+                    Nagad: 'Demo Nagad Merchant: <strong>01800-000000</strong> (Send Money & paste TrxID below)',
+                    Rocket: 'Demo Rocket Merchant: <strong>01900-000000-0</strong> (Send Money & paste TrxID below)',
+                    Card: 'Demo card checkout — no real card number needed. Click Confirm Booking.'
+                };
+                document.querySelectorAll('#payment-methods input[name="payMethod"]').forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        document.querySelectorAll('#payment-methods .pay-opt').forEach(l => l.classList.remove('is-selected'));
+                        radio.closest('.pay-opt').classList.add('is-selected');
+                        payHint.innerHTML = payHints[radio.value] || '';
+                        trxGroup.style.display = radio.value === 'Card' ? 'none' : 'flex';
+                    });
+                });
+
+                ticketForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (!activeConcert || !selectedTier) return;
+                    const ok = API.reserveSeats(activeConcert.id, selectedTier.id, selectedQty);
+                    if (!ok) {
+                        if (window.BOS && window.BOS.showToast) window.BOS.showToast('Not enough seats left in this tier.', 'error');
+                        renderTiers();
+                        return;
+                    }
+                    const methodInput = document.querySelector('#payment-methods input[name="payMethod"]:checked');
+                    const method = methodInput ? methodInput.value : 'bKash';
+                    const ticket = {
+                        id: API.generateTicketId(),
+                        concertId: activeConcert.id,
+                        concertTitle: activeConcert.title,
+                        dateLabel: activeConcert.dateLabel,
+                        dayTime: activeConcert.dayTime,
+                        venue: activeConcert.venue,
+                        city: activeConcert.city,
+                        image: activeConcert.image,
+                        tierId: selectedTier.id,
+                        tierName: selectedTier.name,
+                        qty: selectedQty,
+                        unitPrice: selectedTier.price,
+                        total: selectedTier.price * selectedQty,
+                        buyerName: document.getElementById('tkt-name').value.trim(),
+                        buyerEmail: document.getElementById('tkt-email').value.trim(),
+                        buyerPhone: document.getElementById('tkt-phone').value.trim(),
+                        paymentMethod: method,
+                        trxId: (document.getElementById('tkt-trx').value.trim() || `DEMO-${Math.floor(1000 + Math.random() * 8999)}`),
+                        bookedAt: new Date().toISOString()
+                    };
+                    API.saveTicket(ticket);
+                    lastCreatedTicket = ticket;
+
+                    document.getElementById('ticket-success-id').textContent = ticket.id;
+                    document.getElementById('ticket-success-text').textContent =
+                        `${ticket.qty}× ${ticket.tierName} for ${ticket.concertTitle} (${API.formatBDT(ticket.total)} via ${ticket.paymentMethod})`;
+
+                    checkoutView.style.display = 'none';
+                    successView.style.display = 'flex';
+                    ticketForm.reset();
+                    renderConcerts();
+
+                    if (window.BOS && window.BOS.showToast) {
+                        window.BOS.showToast(`Ticket booked! ID: ${ticket.id}`);
+                    }
+                });
+
+                document.getElementById('btn-download-new-ticket').addEventListener('click', () => {
+                    if (lastCreatedTicket) API.downloadETicket(lastCreatedTicket);
+                });
+
+                genreBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        genreBtns.forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        activeGenre = btn.getAttribute('data-genre');
+                        renderConcerts();
+                    });
+                });
+
+                citySelect.addEventListener('change', () => {
+                    activeCity = citySelect.value;
+                    renderConcerts();
+                });
+
+                renderConcerts();
+            });
+        </script>
+    </body>
+</html>
